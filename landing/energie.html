@@ -124,6 +124,7 @@ h3{font-family:var(--f-type);font-size:13px;letter-spacing:.08em;text-transform:
 .btn:hover{filter:brightness(1.2)}
 .btn.light{background:var(--paper);color:var(--ink);border:2px solid var(--rule)}
 .btn.light:hover{border-color:var(--ink);filter:none}
+.eisrow{margin:10px 0}.eisopts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}.opt.eis{min-height:56px;justify-content:center;padding:8px 4px;text-align:center}.vq{margin:16px 0}.q2{margin:12px 0 4px;font-size:1.05rem}
 .fig{border:1px solid var(--rule);border-radius:10px;padding:8px;margin:12px 0;background:#fff}
 .fig svg{display:block;width:100%;height:auto}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 0;font-weight:700;font-size:.95rem}
@@ -191,17 +192,18 @@ footer a{color:inherit}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const S={view:'home',
- f1:{c:{a:false,b:false},show:false,res:null,self:null},
+ f1:{c:{a:false,b:false},e:{alu:null,wolle:null},v:{},show:false,res:null,self:null},
  f2:{c:{a:false,b:false},w:{lampe:'',lade:'',pc:'',beamer:''},show:false,res:null,self:null}};
 let solved={};try{solved=JSON.parse(localStorage.getItem('ke_solved')||'{}')||{}}catch(e){}
 const saveSolved=()=>{try{localStorage.setItem('ke_solved',JSON.stringify(solved))}catch(e){}};
 const L3=['Vermuten','Spuren sichern','Lösung'];
+const L4=['Vermuten','Spuren sichern','Lösung','Verstehen'];
 const stepper=(n,l)=>{return `<ol class="steps" aria-label="Schritte">`+l.map((t,i)=>`<li class="${i+1===n?'on':i+1<n?'done':''}"><i>${i+1<n?'✓':i+1}</i>${t}</li>`).join('')+`</ol>`};
 const head=(n,t)=>`<div class="gbar"><button class="back" data-act="home">← Alle Akten</button><div class="ttl"><small>Akte 0${n}</small>${t}</div></div><div class="qcard">`;
 const BW={},KAP={};
-BW[1]={t:'Wohin geht die Wärme?',p:[],m:['Wärme geht immer dorthin, wo es kälter ist.','Durch offene Türen und gekippte Fenster geht viel Wärme verloren.','Stosslüften: ganz öffnen, kurz und kräftig, dann wieder schliessen.'],s:['Thermometer','Energie'],x:'Tipps zum Heizen und Lüften: <a href="https://www.energiesparmeister.de/fileadmin/esm/downloads/2024/Plakat_Heiz-_und_Stromtipps.pdf" target="_blank" rel="noopener">Plakat «Heiz- und Stromtipps» (Energiesparmeister, PDF)</a>'};
+BW[1]={t:'Wohin geht die Wärme?',p:[],m:['Wärme geht immer dorthin, wo es kälter ist. Darum schmilzt Eis in einem warmen Zimmer.','Alufolie leitet Wärme gut. Wolle leitet Wärme schlecht: Sie isoliert. Darum tragen wir im Winter Wolle.','Durch offene Türen und gekippte Fenster geht viel Wärme verloren.','Stosslüften: ganz öffnen, kurz und kräftig, dann wieder schliessen.'],s:['Wolle','Aluminium','Energie'],x:'Tipps zum Heizen und Lüften: <a href="https://www.energiesparmeister.de/fileadmin/esm/downloads/2024/Plakat_Heiz-_und_Stromtipps.pdf" target="_blank" rel="noopener">Plakat «Heiz- und Stromtipps» (Energiesparmeister, PDF)</a>'};
 BW[2]={t:'Strom, Watt und Standby',p:[],m:['Watt (W) sagt, wie viel Strom ein Gerät braucht, wenn es läuft. Mehr Watt heisst: mehr Strom.','Je länger ein Gerät läuft, desto mehr Strom braucht es. Mit gleich viel Strom kann man etwa 7 Stunden fernsehen oder 50 Stunden am Laptop arbeiten.','Auch im Standby brauchen Geräte Strom. Darum: ganz ausschalten oder den Stecker ziehen.'],s:['Elektrizität','Stromkreis'],x:'Tipps zum Strom sparen: <a href="https://www.energiesparmeister.de/fileadmin/esm/downloads/2024/Plakat_Heiz-_und_Stromtipps.pdf" target="_blank" rel="noopener">Plakat «Heiz- und Stromtipps» (Energiesparmeister, PDF)</a>'};
-KAP[1]={t:'Der Fall der verschwundenen Wärme',i:['Tim Thermo kommt aus dem Gang ins Kommissariat und reibt sich die Hände. «Chefin! Im Gang habe ich gefroren. Im Zimmer ist es warm. Aber die Heizung läuft doch überall!»','Klara Klima lächelt. «Gute Frage, Tim. <b>Wohin geht die Wärme?</b> Das müssen wir herausfinden. Wir messen im Schulhaus. Aber zuerst vermuten wir.»'],a:['Klara Klima legt ihre Notizen auf den Tisch. «Ich weiss, wohin die Wärme geht. Sie geht immer dorthin, wo es <b>kälter</b> ist.»','«Die Heizung macht die Luft im Zimmer warm. Aber die Wärme bleibt nicht dort. Sie wandert durch Fenster, Wände und Türen nach draussen. Sie wandert auch durch die offene Tür in den kühleren Gang.»','«Und das Fenster?», fragt Tim. «Glas lässt Wärme leichter durch als eine Wand. Darum ist es am Fenster oft kühler. Ein <b>gekipptes Fenster</b> lässt den ganzen Tag Wärme hinaus. Die Wände kühlen dabei aus.»','«Was können wir tun?» «Zum Lüften das Fenster <b>ganz öffnen, kurz und kräftig</b>. Nach der Lektion einmal, dann wieder schliessen. Das heisst <b>Stosslüften</b>. Und bei Kälte: Türen zu.»','Tim schreibt in sein Heft: <b>Fall gelöst!</b>']};
+KAP[1]={t:'Der Fall der verschwundenen Wärme',i:['Tim Thermo kommt aus dem Gang ins Kommissariat und reibt sich die Hände. «Chefin! Im Gang habe ich gefroren. Im Zimmer ist es warm. Aber die Heizung läuft doch überall!»','Klara Klima lächelt. «Gute Frage, Tim. <b>Wohin geht die Wärme?</b> Wärme kann man nicht sehen. Aber Eis zeigt sie uns: Wo Wärme hinkommt, schmilzt es.» Sie legt zwei Eiswürfel auf den Tisch. Einer ist in <b>Alufolie</b> eingepackt, der andere in <b>Wolle</b>. «Welcher schmilzt schneller? Zuerst vermuten wir.»'],a:['Klara Klima legt ihre Notizen auf den Tisch. «Ich weiss, wohin die Wärme geht. Sie geht immer dorthin, wo es <b>kälter</b> ist. Das Zimmer ist wärmer als das Eis. Darum wandert Wärme aus der Luft ins Eis. Das Eis schmilzt.»','«Alufolie leitet Wärme gut. Sie bringt die Wärme schnell zum Eis. Wolle leitet Wärme schlecht. Sie hält die Wärme zurück. Das heisst <b>isolieren</b>. Darum schmilzt das Eis in der Wolle meistens langsamer. Und darum tragen wir im Winter Wolle: Die Wärme bleibt beim Körper.»','«Und das Fenster?», fragt Tim. «Die Heizung macht die Luft im Zimmer warm. Aber die Wärme bleibt nicht dort. Sie wandert durch Fenster, Wände und Türen dorthin, wo es kälter ist. Ein <b>gekipptes Fenster</b> lässt den ganzen Tag Wärme hinaus. Die Wände kühlen dabei aus.»','«Was können wir tun?» «Zum Lüften das Fenster <b>ganz öffnen, kurz und kräftig</b>. Nach der Lektion einmal, dann wieder schliessen. Das heisst <b>Stosslüften</b>. Und bei Kälte: Türen zu.»','Tim schreibt in sein Heft: <b>Fall gelöst!</b>']};
 KAP[2]={t:'Der Fall der hungrigen Geräte',i:['Nach der Schule. Tim Thermo räumt im Kommissariat auf. Er schaut auf die Steckerleiste. «Chefin! Der Beamer ist aus. Aber ein rotes Lämpchen leuchtet noch.»','Klara Klima nickt. «Gute Beobachtung, Tim. Geräte brauchen Strom. Aber <b>welches Gerät braucht am meisten?</b> Das lesen wir ab. Auf jedem Gerät steht eine Zahl mit <b>W</b>. Aber zuerst vermuten wir.»'],a:['Klara Klima legt vier Zettel nebeneinander. «Die Zahl mit W heisst <b>Watt</b>. Sie sagt, wie viel Strom ein Gerät braucht, wenn es läuft. Mehr Watt heisst: mehr Strom.»','«Und wenn das Gerät nur im Standby ist?», fragt Tim. «Auch dann brauchen viele Geräte noch Strom. Rund um die Uhr. Das rote Lämpchen zeigt es.»','«Es zählt auch, wie lange ein Gerät läuft», sagt Klara. «Wenig Watt und lange Zeit können viel Strom sein. Viel Watt und kurze Zeit auch.»','«Was können wir tun?» «Licht aus. Geräte <b>ganz</b> ausschalten. Ladegeräte aus der Steckdose ziehen. Bei vielen Geräten hilft eine Steckerleiste mit Schalter.»','Tim schreibt in sein Heft: <b>Fall gelöst!</b>']};
 const kapitel=n=>`<div class="kap"><span class="kaptag">Kapitel ${n}</span><h3 class="kaph">${KAP[n].t}</h3>${KAP[n].i.map(x=>`<p>${x}</p>`).join('')}</div>`;
 const beweis=(n,k)=>`<div class="beweis"><span class="bwtag">Beweisstück ${n}</span><h3 class="bwh">${BW[k].t}</h3>${KAP[k].a.map(x=>`<p>${x}</p>`).join('')}<div class="merk"><b>Das merkst du dir:</b><ul>${BW[k].m.map(x=>`<li>${x}</li>`).join('')}</ul></div>${BW[k].x?`<p class="quelle">${BW[k].x}</p>`:''}<p class="quelle">Mehr dazu im Klexikon: ${BW[k].s.map(x=>`<a href="https://klexikon.zum.de/wiki/${encodeURIComponent(x)}" target="_blank" rel="noopener">${x}</a>`).join(', ')}</p></div>`;
@@ -210,18 +212,18 @@ const doneBtns=(id)=>`<div class="actions"><button class="btn" data-act="solve" 
 const FB=(cls,t,body,id)=>`<div class="fb ${cls}" ${id?'id="fb"':''} tabindex="-1" role="status">${cls===''?'<span class="stp">Spur bestätigt</span>':''}<strong>${t}</strong>${body}</div>`;
 function viewHome(){
  const n=Object.keys(solved).filter(k=>solved[k]).length;
- const A=[['1','Warm und kalt','Wo im Schulhaus ist es am kältesten?'],['2','Strom und Watt','Welches Gerät braucht am meisten Strom?']];
+ const A=[['1','Warm und kalt','Welcher Eiswürfel schmilzt schneller?'],['2','Strom und Watt','Welches Gerät braucht am meisten Strom?']];
  return `<section class="cover"><div class="bigstamp" aria-hidden="true">Streng<b>GEHEIM</b>Energie</div>
  <h1><span>Kommissariat 4b</span>Energiedetektive</h1>
- <p>Du ermittelst in zwei Akten. Erst vermutest du. Dann sicherst du Spuren: Du misst oder liest ab. Zum Schluss prüfst du deine Vermutung.</p>
- <div class="need"><b>Das brauchst du (Papier):</b><ul><li><b>Deine Akte:</b> Zu jedem Fall gehört eine Akte (Akte 01 und 02). Dort schreibst du bei Schritt 1, 2, 3 …</li><li><b>Thermometer:</b> Mit einem Thermometer misst du im Schulhaus (Akte 01).</li><li><b>Geräte-Station:</b> Dort liest du bei Geräten die Zahl mit W ab (Akte 02).</li><li><b>Stifte:</b> Bleistift, <span class="rot">rot</span> und <span class="blau">blau</span>.</li></ul></div></section>
+ <p>Du ermittelst in zwei Akten. Erst vermutest du. Dann sicherst du Spuren: Du probierst aus oder liest ab. Zum Schluss prüfst du deine Vermutung.</p>
+ <div class="need"><b>Das brauchst du (Papier):</b><ul><li><b>Deine Akte:</b> Zu jedem Fall gehört eine Akte (Akte 01 und 02). Dort schreibst du bei Schritt 1, 2, 3 …</li><li><b>Eiswürfel-Versuch:</b> Zwei Eiswürfel, Alufolie und Wolle (Akte 01).</li><li><b>Geräte-Station:</b> Dort liest du bei Geräten die Zahl mit W ab (Akte 02).</li><li><b>Stifte:</b> Bleistift, <span class="rot">rot</span> und <span class="blau">blau</span>.</li></ul></div></section>
  <div class="files">${A.map(([i,t,q])=>`<div class="file"><span class="tab">Akte 0${i}</span><h3>${t}</h3><p>${q}</p><div class="foot"><span class="stars ${solved[i]?'on':''}" aria-label="${solved[i]?'gelöst':'offen'}">${solved[i]?'★':'☆'}</span><button class="open" data-act="open" data-v="${i}">Akte öffnen</button></div>${solved[i]?'<span class="solvedst">GELÖST</span>':''}</div>`).join('')}</div>
  ${n===A.length?`<div class="qcard" style="margin-top:22px"><div class="fb"><span class="stp">Alle Akten gelöst</span><strong>Gut ermittelt!</strong>Du bist jetzt Energiedetektiv oder Energiedetektivin.</div></div>`:''}`}
 const chkRow=(f,k,t)=>`<label class="chk"><input type="checkbox" data-act="chk" data-f="${f}" data-k="${k}" ${S['f'+f].c[k]?'checked':''} ${S['f'+f].show?'disabled':''}><span>${t}</span></label>`;
 const VERM={1:['a'],2:['a']};
 const vermOK=f=>VERM[f].every(k=>S['f'+f].c[k]);
-const taskOK=f=>Object.keys(S['f'+f].c).filter(k=>!VERM[f].includes(k)).every(k=>S['f'+f].c[k]);
-const stepOf=f=>{const st=S['f'+f];if(!vermOK(f))return 1;return st.show?3:2};
+const taskOK=f=>Object.keys(S['f'+f].c).filter(k=>!VERM[f].includes(k)).every(k=>S['f'+f].c[k])&&(f!==1||(S.f1.e.alu!==null&&S.f1.e.wolle!==null));
+const stepOf=f=>{const st=S['f'+f];if(!vermOK(f))return 1;if(f===1&&st.show&&st.self)return 4;return st.show?3:2};
 const box=(t,inner)=>`<div class="auftrag"><h3>${t}</h3>${inner}</div>`;
 const ol=l=>`<ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 const checks=(f,arr)=>arr.map(([k,t])=>chkRow(f,k,t)).join('');
@@ -233,20 +235,44 @@ function selfBox(f,q){const st=S['f'+f];
  else if(st.self==='f')h+=FB('near','Fast!','<p>Schau nochmals: Was war anders?</p>');
  else if(st.self==='n')h+=FB('no','Auch Detektive irren sich.','<p>Das ist normal. Was hast du jetzt gelernt?</p>');
  return h}
-/* ----- Akte 1 (Messen im Schulhaus, keine Messwerte aus der App) ----- */
+/* ----- Akte 1 (Eiswürfel-Versuch: Alufolie gegen Wolle; kein Thermometer nötig) ----- */
+const RESTL=['weg','¼','½','¾','ganz'];
+const eisRow=(k,t)=>`<div class="eisrow"><b>${t}</b><div class="eisopts" role="group" aria-label="${t}: Wie viel Eis ist noch da?">`+RESTL.map((l,i)=>`<button class="opt eis" data-act="eis" data-k="${k}" data-v="${i}" aria-pressed="${S.f1.e[k]===i}" ${S.f1.show?'disabled':''}>${l}</button>`).join('')+`</div></div>`;
 function viewF1(){const f=S.f1,ok=vermOK(1);
- let h=head(1,'Warm und kalt')+stepper(stepOf(1),L3)+kapitel(1)+stepV(1,['Heute untersuchst du: <b>Wo im Schulhaus ist es am kältesten?</b> Es gibt vier Orte: <b>Klassenzimmer (Mitte)</b>, <b>bei der Heizung</b>, <b>beim Fenster</b> und <b>im Gang</b>.','Nimm deine <b>Akte 01</b> (Papier). Schreib bei <b>Schritt 1</b> auf: Ordne die vier Orte von <b>1</b> (am kältesten) bis <b>4</b> (am wärmsten).','Schreib auch auf: <b>Ich vermute das, weil …</b>'],[['a','Ich habe meine Vermutung in meine Akte geschrieben.']]);
- if(ok)h+=box('2 · Spuren sichern',ol(['Ihr messt zu dritt in eurem Team. Nehmt <b>ein Thermometer</b>.','Haltet das Thermometer an jedem der vier Orte auf <b>Brusthöhe</b>. Nicht in die Sonne halten. Nicht mit der Hand um das Thermometer fassen. <b>3 Minuten warten</b>, dann ablesen.','Schreib die Temperaturen in die Tabelle in deiner <b>Akte 01</b> (Schritt 2).'])+checks(1,[['b','Ich habe an allen vier Orten gemessen und die Temperaturen in meine Akte geschrieben.']])+solveBtn(1));
+ let h=head(1,'Warm und kalt')+stepper(stepOf(1),L4)+kapitel(1)+stepV(1,['Heute untersuchst du: <b>Welcher Eiswürfel schmilzt schneller?</b> Ein Würfel kommt in <b>Alufolie</b>. Einer kommt in <b>Wolle</b> (Handschuh oder Schal).','Nimm deine <b>Akte 01</b> (Papier). Schreib bei <b>Schritt 1</b> auf: Welcher Würfel schmilzt schneller? Kreuze an.','Schreib auch auf: <b>Ich vermute das, weil …</b>'],[['a','Ich habe meine Vermutung in meine Akte geschrieben.']]);
+ if(ok)h+=box('2 · Spuren sichern',ol(['Ihr arbeitet zu dritt. Holt <b>2 Eiswürfel</b>, <b>2 Teller</b>, <b>Alufolie</b> und <b>Wolle</b>.','Packt <b>einen</b> Würfel fest in Alufolie. Packt den <b>anderen</b> fest in Wolle. Legt beide auf einen Teller. Beide <b>am gleichen Ort</b>, beide <b>zur gleichen Zeit</b>.','Schreib die <b>Startzeit</b> in deine Akte (Schritt 2). Die Lehrperson sagt, wann ihr auspackt. Bis dahin: <b>nicht anfassen, nicht nachschauen</b>.','Packt <b>beide gleichzeitig</b> aus. Wie viel Eis ist noch da? Tippe es hier an und schreib es in deine Akte.'])
+  +eisRow('alu','Eis in Alufolie')+eisRow('wolle','Eis in Wolle')
+  +checks(1,[['b','Ich habe beide Würfel ausgepackt und die Reste in meine Akte geschrieben.']])+solveBtn(1));
  if(f.show&&f.res)h+=sol1();
  return h}
+const VQ=[
+ {q:'Du legst Eis auf den Tisch. Es schmilzt. <b>Wohin wandert die Wärme?</b>',o:['Vom Eis in die Luft','Von der Luft ins Eis','Es wandert keine Wärme'],c:1,ok:'Die Luft im Zimmer ist wärmer als das Eis. Wärme geht immer dorthin, wo es kälter ist. Darum schmilzt das Eis.',no:['Das Eis ist kalt. Wärme geht immer dorthin, wo es <b>kälter</b> ist. Probier nochmals.','Das Eis schmilzt. Also muss Wärme ins Eis gekommen sein. Probier nochmals.']},
+ {q:'Im Winter trägst du <b>Wollsocken</b>. Warum sind sie warm?',o:['Wolle macht selbst Wärme.','Wolle lässt Wärme schlecht durch. Die Wärme bleibt beim Körper.','Wolle zieht Kälte an.'],c:1,ok:'Wolle isoliert. Die Wärme deines Körpers geht nur langsam nach draussen. Wie beim Eis in der Wolle.',no:['Wolle macht keine Wärme. Denk an den Eiswürfel in der Wolle. Probier nochmals.','Kälte kann man nicht anziehen. Es geht immer um Wärme, die wandert. Probier nochmals.']},
+ {q:'Im Winter ist ein Fenster <b>den ganzen Tag gekippt</b>. Was passiert mit der Wärme im Zimmer?',o:['Sie bleibt im Zimmer.','Sie wandert die ganze Zeit hinaus, dorthin, wo es kälter ist.','Sie wandert von draussen herein.'],c:1,ok:'Draussen ist es kälter. Darum geht den ganzen Tag Wärme hinaus. Die Heizung muss mehr arbeiten.',no:['Das Fenster ist offen. Wärme geht dorthin, wo es kälter ist. Probier nochmals.','Draussen ist es im Winter kälter als im Zimmer. Wohin geht die Wärme? Probier nochmals.']},
+ {q:'Welche Lüftung ist besser?',o:['Fenster den ganzen Tag gekippt','Fenster ganz öffnen, kurz und kräftig (Stosslüften)'],c:1,ok:'Beim Stosslüften wird die Luft schnell getauscht. Die Wände kühlen kaum aus. Gekippt geht den ganzen Tag Wärme verloren.',no:['Gekippt geht den ganzen Tag Wärme hinaus, und die Wände kühlen aus. Probier nochmals.']}];
+const vOK=()=>VQ.every((_,i)=>S.f1.v['q'+i]===VQ[i].c);
+function verstehen(){
+ let h='<h3>5 · Verstehen</h3><p class="muted">Tippe die Antwort an. Du bekommst sofort eine Rückmeldung. Probiere so lange, bis es stimmt.</p>';
+ VQ.forEach((q,i)=>{const a=S.f1.v['q'+i];
+  h+=`<div class="vq"><p class="q2"><b>${i+1}.</b> ${q.q}</p><div class="opts">`+q.o.map((t,j)=>`<button class="opt" data-act="vq" data-q="${i}" data-v="${j}" aria-pressed="${a===j}" ${a===q.c?'disabled':''}>${t}</button>`).join('')+'</div>';
+  if(a===q.c)h+=FB('','Stimmt!','<p>'+q.ok+'</p>');
+  else if(a!==undefined)h+=FB('no','Noch nicht.','<p>'+q.no[a>q.c?a-1:a]+'</p>');
+  h+='</div>'});
+ return h}
 function sol1(){
- let h='<h3>3 · Die Lösung</h3>'+FB('info','Schau auf deine vier Zahlen.','<p>Schreib in deine Akte (Schritt 3): <b>Am kältesten war es</b> bei … <b>Am wärmsten war es</b> bei … <b>Unterschied:</b> … °C.</p>',1);
- h+='<p class="muted">Das ist <b>deine</b> Messung. Jedes Team hat andere Zahlen. Das ist normal.</p>';
- h+='<div class="spur"><p><b>Meistens ist es so:</b> Bei der Heizung ist es am wärmsten. Im Gang und beim Fenster ist es kühler. Stimmt das auch bei dir?</p><p>Wenn nicht: Was war anders? Zum Beispiel: Heizung aus? Sonne am Fenster? Tür offen?</p></div>';
+ const a=S.f1.e.alu,w=S.f1.e.wolle,nm={alu:'Alufolie',wolle:'Wolle'};
+ let h='<h3>3 · Die Lösung</h3>';
+ if(a<w)h+=FB('info','Das Eis in der Alufolie ist schneller geschmolzen.',`<p>Bei dir ist in der Alufolie <b>weniger Eis</b> übrig (${RESTL[a]}) als in der Wolle (${RESTL[w]}).</p>`,1);
+ else if(w<a)h+=FB('info','Das Eis in der Wolle ist schneller geschmolzen.',`<p>Bei dir ist in der Wolle <b>weniger Eis</b> übrig (${RESTL[w]}) als in der Alufolie (${RESTL[a]}).</p>`,1);
+ else h+=FB('info','Beide Würfel sind gleich viel geschmolzen.',`<p>Bei dir ist in beiden gleich viel Eis übrig (${RESTL[a]}).</p>`,1);
+ h+='<p class="muted">So viel Eis war übrig (4 Balken = ganz):</p><div class="fig">'+['alu','wolle'].map(k=>{const v=S.f1.e[k];return `<div class="wb${v===Math.min(a,w)&&a!==w?' top':''}"><span><b>${nm[k]}</b></span><b>${RESTL[v]}</b><span class="wt"><i style="width:${Math.max(2,v/4*100)}%"></i></span></div>`}).join('')+'</div>';
+ h+='<div class="spur"><p><b>Meistens ist es so:</b> Das Eis in der Alufolie schmilzt schneller. Das Eis in der Wolle schmilzt langsamer. Stimmt das auch bei dir?</p><p>Wenn nicht: Was war anders? Zum Beispiel: Die Folie war locker? Ein Würfel war grösser? Verschiedene Orte? Sehr dicke Wolle?</p></div>';
  h+=selfBox(1,'Hat deine Vermutung gestimmt?');
- h+=noteBox(['Schritt 3: Am kältesten war es bei <span class="blank">…</span>. Am wärmsten war es bei <span class="blank">…</span>.','Schritt 4: Lies das Beweisstück unten. Denk nach: <b>Wohin geht die Wärme? Wie können wir Wärme sparen?</b> Schreib es mit eigenen Worten.']);
+ h+=noteBox(['Schritt 3: Schneller geschmolzen ist das Eis in <span class="blank">…</span>.','Schritt 4: Lies das Beweisstück unten.']);
  h+='<h3>4 · Beweisstück lesen</h3>'+beweis(1,1);
- return h+doneBtns('1')}
+ if(S.f1.self)h+=verstehen();
+ h+=noteBox(['Schritt 5: Schreib in deine Akte: <b>Wohin geht die Wärme?</b> Wie können wir Wärme sparen? Mit eigenen Worten.'],'Das schreibst du in deine Akte (Papier):');
+ return h+(vOK()?doneBtns('1'):'<p class="muted">Beantworte zuerst alle Fragen richtig, dann kannst du die Akte schliessen.</p>')}
 
 /* ----- Akte 2 (Watt ablesen, eigene Zahlen eintippen) ----- */
 const G5=[['lampe','Lampe','Das sagt dir der Hausabwart.'],['lade','Ladegerät','Steht auf dem Ladegerät, meistens neben «Output».'],['pc','Computer','Steht auf dem Netzteil oder hinten am Computer.'],['beamer','Beamer','Steht unten oder hinten am Beamer.']];
@@ -278,13 +304,15 @@ function render0(){
  $('#app').innerHTML=m()+(S.view==='home'?'':'</div>');
 }
 function render(){render0();syncHash()}
-function restart(w){const f=S['f'+w];f.show=false;f.res=null;f.self=null;Object.keys(f.c).forEach(k=>f.c[k]=false);if(f.w)Object.keys(f.w).forEach(k=>f.w[k]='')}
+function restart(w){const f=S['f'+w];f.show=false;f.res=null;f.self=null;if(f.e){f.e.alu=null;f.e.wolle=null}if(f.v)f.v={};Object.keys(f.c).forEach(k=>f.c[k]=false);if(f.w)Object.keys(f.w).forEach(k=>f.w[k]='')}
 function afterCheck(f){if(vermOK(f)&&!S['f'+f].res)S['f'+f].res={ok:1};render()}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.act,v=b.dataset.v;
  if(a==='home'){S.view='home';render();scrollTo(0,0)}
  else if(a==='open'){S.view=v;render();scrollTo(0,0)}
  else if(a==='show'){if(!taskOK(+v)||(v==='2'&&!wOK()))return;S['f'+v].show=true;render();const fb=$('#fb');if(fb){try{fb.scrollIntoView({block:'start',behavior:'smooth'});fb.focus({preventScroll:true})}catch(e){}}}
+ else if(a==='eis'){if(S.f1.show)return;S.f1.e[b.dataset.k]=+v;render()}
+ else if(a==='vq'){S.f1.v['q'+b.dataset.q]=+v;render()}
  else if(a==='self'){S['f'+b.dataset.f].self=v;render()}
  else if(a==='solve'){solved[v]=true;saveSolved();S.view='home';render();scrollTo(0,0)}
  else if(a==='again'){restart(v);delete solved[v];saveSolved();render();scrollTo(0,0)}
