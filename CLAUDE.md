@@ -25,7 +25,7 @@ Dieses Repo enthält die Web-Apps für die Kinder und die Werkzeuge für die Pap
 | `landing/wetter.html` | Wetterstation. Standard zeigt die letzte Messzeit **8:30** (vor 8:30 Uhr: gestern). Stationen: Zürich-Fluntern (MeteoSchweiz) und Mythenquai (tecdottir, oft verspätet) |
 | `landing/kommissariat.html` | **Kommissariat 4b** (`425.co/k`): nur die SOL-Fälle (Klima-, Energiedetektive) und das Fall-Kürzel-Script (`#k`, `#e`, `#k3`, `#e2`). Neuer Fall: hier Liste und Knopf ergänzen, ebenso auf `index.html` |
 | `landing/detektive.html` | **Klimadetektive**, 3 Akten (Wetter): Akte 01–03 |
-| `landing/energie.html` | **Energiedetektive**, 2 Akten: 01 «Warm und kalt» (Eiswürfel-Versuch Alufolie gegen Wolle, kein Thermometer nötig, mit Verstehen-Schritt «5 · Verstehen»: 4 Fragen mit sofortiger Rückmeldung), 02 «Strom und Watt» (Watt ablesen, Lampe beim Hausabwart erfragen) |
+| `landing/energie.html` | **Energiedetektive**, 2 Akten: 01 «Warm und kalt» (Fühl-Test mit Metalllöffel, Holzlöffel, Plastikbecher, Wollsocke und Fühl-Rundgang an 4 Orten, kein Thermometer, keine Wartezeit, mit Verstehen-Schritt «5 · Verstehen»: 4 Fragen mit sofortiger Rückmeldung), 02 «Strom und Watt» (Watt ablesen, Lampe beim Hausabwart erfragen) |
 | `landing/hilfe.html` | **Hilfe für Lehrpersonen** (`425.co/h`): alle Kurzadressen und Deep Links mit «Kopieren»-Knopf, Hinweise zu 425.co. Erreichbar über das kleine «?» oben rechts auf der Startseite. Bei neuen Akten/Einsätzen die Listen `KURZ`/`DEEP` im Script ergänzen |
 | `landing/einsaetze.html` | FreiDay-Einsätze (7 Stück, mit Geschichte, Logbuch) |
 
@@ -47,7 +47,7 @@ Dieses Repo enthält die Web-Apps für die Kinder und die Werkzeuge für die Pap
 
 ## Offene Aufgaben
 1. **Verstehen-Schritt für die Energie-Akten** (Christian: «messen und verstehen ist besser als messen und staunen»). Plan:
-   - Akte 01: **erledigt** (29.11.). Weil kein Klassensatz Thermometer da ist, wurde sie auf den NaTech-Versuch KM 43.3 umgebaut (zwei Eiswürfel, Alufolie gegen Wolle, Rest in Vierteln antippen, Balken aus den eigenen Werten, 4 Verständnisfragen). Papier-Akte neu mit `akte_en1.py`.
+   - Akte 01: **erledigt** (1.12.). Kein Klassensatz Thermometer, Eiswürfel dauern zu lange: Fühl-Test (Teil A: am kältesten/am wärmsten, alle vier Gegenstände sind gleich warm) und Fühl-Rundgang (Teil B: Fensterscheibe, Aussenwand, Innenwand, Heizkörper, kalt/kühl/warm), Balken aus den eigenen Angaben, 4 Verständnisfragen. Papier-Akte mit `akte_en1.py`.
    - Akte 02: Rechnen mit den eigenen Zahlen (Watt × Stunden = Wattstunden, z. B. Beamer 2 h), Vergleich «Lampe 10 h gegen Beamer 1 h», Frage zu Standby. Der Beweisstück-Satz «Watt × Stunden = Wattstunden» ergänzen.
    - Auch die Papier-Akten um «5 · Verstehen» erweitern.
 2. Akte 02: Hausabwart informieren (Kinder fragen selbst nach den Watt der Zimmerlampe). Bei Laptop-Netzteilen steht oft nur V und A, dann V × A.
@@ -60,5 +60,5 @@ Dieses Repo enthält die Web-Apps für die Kinder und die Werkzeuge für die Pap
 - Das Plakat «Heiz- und Stromtipps» (Energiesparmeister) stammt aus Deutschland. Richtwerte können in der Schweiz abweichen.
 - Klexikon hat keine Standby-Seite. Das Beweisstück zu Standby ist eigener Text mit verlinkten Quellen.
 - Es gibt keinen Klassensatz Thermometer (Stand 29.11.). Energie-Akten müssen ohne Thermometer laufen. Das Angebot der Vogelwarte-Materialien ist ungeprüft.
-- Eiswürfel-Versuch (Akte 01): Schmelzzeit nicht erfunden. Die Auspackzeit legt die Lehrperson nach einem Test fest. Die App sagt «meistens schmilzt Alufolie schneller» (NaTech-Lösung) und fragt bei abweichenden Werten, was anders war.
+- Fühl-Test (Akte 01): Keine Messwerte erfunden. Alle Gegenstände haben Zimmertemperatur (liegen seit Stunden im Raum). Die App sagt «Meistens …» und fragt bei abweichenden Angaben «Was war anders?». Heizkörper nur kurz anfassen (vorher prüfen, ob er nicht zu heiss ist).
 - Mythenquai (tecdottir) liefert nachts teils Stunden alte Werte. Die Seite zeigt dann eine Verspätungs-Warnung.
