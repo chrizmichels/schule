@@ -48,8 +48,8 @@ Dieses Repo enthält die Web-Apps für die Kinder und die Werkzeuge für die Pap
 ## Offene Aufgaben
 1. **Verstehen-Schritt für die Energie-Akten** (Christian: «messen und verstehen ist besser als messen und staunen»). Plan:
    - Akte 01: **erledigt** (1.12.). Kein Klassensatz Thermometer, Eiswürfel dauern zu lange: Fühl-Test (Teil A: am kältesten/am wärmsten, alle vier Gegenstände sind gleich warm) und Fühl-Rundgang (Teil B: Fensterscheibe, Aussenwand, Innenwand, Heizkörper, kalt/kühl/warm), Balken aus den eigenen Angaben, 4 Verständnisfragen. Papier-Akte mit `akte_en1.py`.
-   - Akte 02: Rechnen mit den eigenen Zahlen (Watt × Stunden = Wattstunden, z. B. Beamer 2 h), Vergleich «Lampe 10 h gegen Beamer 1 h», Frage zu Standby. Der Beweisstück-Satz «Watt × Stunden = Wattstunden» ergänzen.
-   - Auch die Papier-Akten um «5 · Verstehen» erweitern.
+   - Akte 02: **erledigt** (1.12.). «5 · Verstehen» in App und Papier: 4 Fragen mit sofortiger Rückmeldung, gerechnet mit den eigenen Watt-Zahlen (Beamer × 2 h; Lampe 10 h gegen Beamer 1 h), Standby, Strom sparen. Beweisstück: «Watt × Stunden = Wattstunden». Papier mit `akte_en2.py`.
+   - Beide Papier-Akten haben «5 · Verstehen».
 2. Akte 02: Hausabwart informieren (Kinder fragen selbst nach den Watt der Zimmerlampe). Bei Laptop-Netzteilen steht oft nur V und A, dann V × A.
 3. Fotos für die Einsatz-Einstiege: echte Fotos statt Emoji. Fertig: alle 7 (igel: Pixabay, Monicore; waerme: Pexels, canshotz; futter: Pexels, on3sign Buchfink) (Quellenzeile im `cap`; zuhause = Pixabay, Michelle Maria). `landing/img/specht.jpg` (Fleckenspecht am Futterspender, CC BY 2.0, Bobolink) liegt bereit für das Kapitel «Das Umsetzen» der Futterstelle. `landing/img/steckerleiste.jpg` (Steckerleiste, Ivy Main, CC BY-SA 3.0) liegt bereit (Zuhause, Runde C). `landing/img/lampen.jpg` (Glühlampe und Sparlampe, Marcello Casal Jr/Agência Brasil, CC BY 3.0 BR) liegt bereit, noch nicht eingebunden. Fotos in `landing/img/` und in `einsaetze.html` über `foto.img` einbinden.
 4. Lektionsplanung Fr 20.11. und 27.11. und Material in den Lektionsordner kopieren.
